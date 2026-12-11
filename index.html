@@ -294,6 +294,49 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 .shots img{height:9rem;border-radius:.7rem;box-shadow:0 1rem 2rem rgba(60,40,20,.25);border:1px solid #00000022}
 .shots figcaption{position:absolute;top:-1.5rem;left:0;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B85F08;white-space:nowrap}
 @media(max-width:700px){.shots img{height:5.5rem}}
+
+.head4{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap}
+.head4 .sub{margin:0 0 .4rem;max-width:22rem;font-size:clamp(1rem,1.4vw,1.2rem)}
+.phones.three{gap:clamp(1rem,2.5vw,2.4rem);align-items:flex-start;position:relative}
+.phones.three::before{content:"";position:absolute;inset:10% 15% 15%;background:radial-gradient(closest-side,rgba(228,122,18,.28),transparent);z-index:-1;filter:blur(20px)}
+.pcol{display:flex;flex-direction:column;align-items:center;position:relative}
+.pcol.mid{transform:none}
+.pcol.mid .phone{box-shadow:0 2.5rem 5rem rgba(0,0,0,.6),0 0 0 1px #E47A1266 inset,0 0 4rem rgba(228,122,18,.18)}
+.notif{position:absolute;z-index:4;top:-2.6rem;left:-1.8rem;right:-1.4rem;display:flex;gap:.55rem;align-items:center;background:rgba(40,44,52,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff1f;border-radius:16px;padding:.55rem .7rem;box-shadow:0 1rem 2rem rgba(0,0,0,.45);font-size:12px;line-height:1.3}
+.notif img{width:30px;height:30px;border-radius:8px}
+.notif b{display:block;font-size:12.5px}
+.notif span{color:#D6D2CB}
+.notif small{align-self:flex-start;color:#9AA0A8;font-size:10.5px;margin-left:auto}
+.vtxt{font-size:11.5px;color:#C9C5BE;margin-top:6px}
+.sesimg{position:relative;height:72px;border-radius:12px;overflow:hidden;margin:-2px -2px 0}
+.sesimg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.sesimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#191D23f0,#191D2300 70%)}
+.sesimg span{position:absolute;left:9px;bottom:6px;z-index:1;font-family:Outfit;font-weight:700;font-size:15px}
+.sesimg em{position:absolute;right:9px;bottom:8px;z-index:1;font-style:normal;font-size:11px;color:#C9C5BE}
+.bodies{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px 6px 6px;background:radial-gradient(80% 60% at 50% 40%,#232932,#191D23)}
+.bodyfig{margin:0;text-align:center}
+.bodyfig svg{width:100%;height:auto;max-height:292px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.bodyfig figcaption{font-size:10px;color:#8F949B;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.legend{display:flex;justify-content:space-between;margin:0 2px 9px;font-size:10px;color:#9AA0A8}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:9px;height:9px;border-radius:3px}
+.mus{display:grid;gap:7px;padding:10px 12px}
+.mus div{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;font-size:11.5px}
+.mus i{width:10px;height:10px;border-radius:3px}
+.mus span{color:#9AA0A8;font-size:10.5px}
+.insight{background:linear-gradient(150deg,rgba(228,122,18,.2),#191D23 70%);border-color:rgba(228,122,18,.35);font-size:12px}
+.insight small{display:block;color:var(--orange2);font-weight:800;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.insight em{display:block;font-style:normal;color:#8F949B;font-size:10.5px;margin-top:5px}
+#cliente .phone{zoom:.76}#cliente .mid .phone{zoom:.9}
+@media(max-height:900px) and (min-width:801px){#cliente .phone{zoom:.68}#cliente .mid .phone{zoom:.82}#cliente .cap{margin-top:.4rem}#cliente .slide,#cliente{--slide-pad:1rem}}
+@media(max-height:760px) and (min-width:801px){#cliente .phone{zoom:.58}#cliente .mid .phone{zoom:.7}}
+#cliente .pcol{justify-content:center}#cliente .phones.three{align-items:center}
+@media(max-width:1000px){.pcol.mid{transform:none}.notif{left:-.4rem;right:-.4rem}}
+.prem.four{grid-template-columns:repeat(4,1fr)}
+.prem.four b{font-size:clamp(1.05rem,1.55vw,1.3rem)}
+.prem.four span{font-size:.92rem}
+@media(max-width:1000px){.prem.four{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.prem.four{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -352,56 +395,69 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 
 <!-- 4 -->
 <section class="slide ink" id="cliente">
-  <div class="in split">
-    <div class="enter">
-      <div class="kicker">La app del cliente</div>
-      <h2 class="title">Su coach, <em>todos los días.</em></h2>
-      <p class="sub">La sesión se adapta sola con las reglas del coach. Cada cambio se explica con su dato.</p>
+  <div class="in head4 enter">
+    <div><div class="kicker">La app del cliente</div>
+    <h2 class="title sm">Su coach, <em>todos los días.</em></h2></div>
+    <p class="sub">La sesión se adapta sola con las reglas del coach.</p>
+  </div>
+  <div class="in phones three enter">
+    <div class="pcol">
+      <div class="notif"><img src="assets/app-icon.png" alt=""><div><b>Andrés</b><span>Dormiste poco. Hoy vamos con calma en pierna.</span></div><small>6:42</small></div>
+      <div class="phone"><div class="scr"><div class="island"></div>
+        <div class="sb"><span>6:42</span><span>5G</span></div>
+        <div class="pad">
+          <div class="hdr"><div><small>Jueves 11</small><b>Hola, Laura</b></div><div class="av">AM</div></div>
+          <div class="cd">
+            <div class="vit"><div class="ring" style="--p:72"><div><b>72</b><small>Vitalidad</small></div></div>
+              <div><span class="pill"><i></i>Recuperación media</span><div class="vtxt">2 de 3 señales en tu rango</div></div></div>
+            <div class="sig3"><div><small>Sueño</small><b class="lo">5 h 20</b></div><div><small>HRV</small><b>52 ms</b></div><div><small>Pulso</small><b>56</b></div></div>
+          </div>
+          <div class="cd ses">
+            <div class="sesimg"><img src="assets/photos/goblet-squat.jpg" alt=""><span>Fuerza: pierna</span><em>48 min</em></div>
+            <div class="adj">Dormiste 5 h 20: una serie menos en pierna y sin técnica nueva.</div>
+            <div class="ex"><span class="exn"><img src="assets/thumbs/goblet-squat.webp" alt="">Sentadilla goblet</span><span><s>4</s> 3 × 8</span></div>
+            <div class="go">Empezar</div>
+          </div>
+        </div>
+        <div class="tabs"><div class="on"><i></i>Hoy</div><div><i></i>Cuerpo</div><div><i></i>Coach</div><div><i></i>Progreso</div></div>
+      </div></div>
+      <div class="cap"><b>Hoy</b>La sesión ya ajustada, con su razón.</div>
     </div>
-    <div class="phones enter">
-      <div>
-        <div class="phone"><div class="scr"><div class="island"></div>
-          <div class="sb"><span>6:42</span><span>5G</span></div>
-          <div class="pad">
-            <div class="hdr"><div><small>Jueves 11</small><b>Hola, Laura</b></div><div class="av">AM</div></div>
-            <div class="cd">
-              <div class="vit"><div class="ring" style="--p:72"><div><b>72</b><small>Vitalidad</small></div></div>
-                <div><span class="pill"><i></i>Recuperación media</span><div style="font-size:11.5px;color:#C9C5BE;margin-top:6px">Andrés: hoy vamos con calma en pierna.</div></div></div>
-              <div class="sig3"><div><small>Sueño</small><b class="lo">5 h 20</b></div><div><small>HRV</small><b>52 ms</b></div><div><small>Pulso</small><b>56</b></div></div>
-            </div>
-            <div class="cd ses">
-              <div style="display:flex;justify-content:space-between"><h4>Fuerza: pierna</h4><small style="color:#8F949B">48 min</small></div>
-              <div class="adj">Dormiste 5 h 20: una serie menos en pierna.</div>
-              <div class="ex"><span class="exn"><img src="assets/thumbs/goblet-squat.webp" alt="">Sentadilla goblet</span><span><s>4</s> 3 × 8</span></div>
-              <div class="go">Empezar</div>
-            </div>
-            <div class="cd act"><div class="ck"></div><div><b>Tu acción de hoy</b><small>Acuéstate antes de las 11</small></div></div>
+    <div class="pcol mid">
+      <div class="phone"><div class="scr"><div class="island"></div>
+        <div class="sb"><span>12:05</span><span>5G</span></div>
+        <div class="pad">
+          <div class="hdr"><div><small>Carga muscular, 7 días</small><b>Tu cuerpo</b></div><div class="av">AM</div></div>
+          <div class="cd bodies"><figure class="bodyfig"><svg viewBox="15 3 90 248" role="img" aria-label="Frente"><g stroke="#0F1216" stroke-width=".9" stroke-linejoin="round"><path d="M60 6 C67 6 71 12 71 20 C71 28 66 34 60 34 C54 34 49 28 49 20 C49 12 53 6 60 6 Z" fill="#1C2128"/><path d="M54 32 L66 32 L66 40 L54 40 Z" fill="#1C2128"/><path d="M53 38 C49 42 44 44 40 45 L49 47 L58 44 Z" fill="#2C333C"/><path d="M40 44 C32 44 27 52 28 62 C33 60 38 56 43 50 Z" fill="#6B4220"/><path d="M45 47 C51 45 57 46 59 48 L59 66 C52 69 45 67 41 61 C40 55 41 50 45 47 Z" fill="#6B4220"/><path d="M28 64 C26 72 26 82 28 90 C32 90 35 86 36 78 C37 71 35 66 31 63 Z" fill="#2C333C"/><path d="M27 93 C24 103 22 113 22 122 L27 123 C30 114 33 104 35 93 C32 91 29 91 27 93 Z" fill="#2C333C"/><path d="M20 124 C18 130 19 137 23 139 C27 139 28 133 28 125 Z" fill="#1C2128"/><path d="M41 64 C43 76 44 90 45 108 L50 111 L50 70 C47 69 44 67 41 64 Z" fill="#6B4220"/><path d="M52 70 L59 70 L59 79 L52 79 Z" fill="#6B4220"/><path d="M52 81 L59 81 L59 90 L52 90 Z" fill="#6B4220"/><path d="M52 92 L59 92 L59 101 L52 101 Z" fill="#6B4220"/><path d="M52 103 L59 103 L59 114 L52 112 Z" fill="#6B4220"/><path d="M45 110 L59 116 L59 124 L43 120 Z" fill="#1C2128"/><path d="M43 120 C39 136 38 156 41 172 C45 177 51 177 54 172 C56 156 57 138 56 124 C52 120 47 119 43 120 Z" fill="#F28C28"/><path d="M56 124 C58 136 58 148 57 160 L59.5 160 L59.5 124 Z" fill="#B8641A"/><path d="M42 176 C42 182 45 186 49 186 C53 186 55 182 55 176 C51 178 46 178 42 176 Z" fill="#1C2128"/><path d="M42 188 C40 204 41 222 44 236 L50 236 C52 222 53 204 52 188 C49 186 45 186 42 188 Z" fill="#6B4220"/><path d="M42 238 C40 244 42 248 48 248 C53 248 54 244 51 238 Z" fill="#1C2128"/><g transform="translate(120 0) scale(-1 1)"><path d="M60 6 C67 6 71 12 71 20 C71 28 66 34 60 34 C54 34 49 28 49 20 C49 12 53 6 60 6 Z" fill="#1C2128"/><path d="M54 32 L66 32 L66 40 L54 40 Z" fill="#1C2128"/><path d="M53 38 C49 42 44 44 40 45 L49 47 L58 44 Z" fill="#2C333C"/><path d="M40 44 C32 44 27 52 28 62 C33 60 38 56 43 50 Z" fill="#6B4220"/><path d="M45 47 C51 45 57 46 59 48 L59 66 C52 69 45 67 41 61 C40 55 41 50 45 47 Z" fill="#6B4220"/><path d="M28 64 C26 72 26 82 28 90 C32 90 35 86 36 78 C37 71 35 66 31 63 Z" fill="#2C333C"/><path d="M27 93 C24 103 22 113 22 122 L27 123 C30 114 33 104 35 93 C32 91 29 91 27 93 Z" fill="#2C333C"/><path d="M20 124 C18 130 19 137 23 139 C27 139 28 133 28 125 Z" fill="#1C2128"/><path d="M41 64 C43 76 44 90 45 108 L50 111 L50 70 C47 69 44 67 41 64 Z" fill="#6B4220"/><path d="M52 70 L59 70 L59 79 L52 79 Z" fill="#6B4220"/><path d="M52 81 L59 81 L59 90 L52 90 Z" fill="#6B4220"/><path d="M52 92 L59 92 L59 101 L52 101 Z" fill="#6B4220"/><path d="M52 103 L59 103 L59 114 L52 112 Z" fill="#6B4220"/><path d="M45 110 L59 116 L59 124 L43 120 Z" fill="#1C2128"/><path d="M43 120 C39 136 38 156 41 172 C45 177 51 177 54 172 C56 156 57 138 56 124 C52 120 47 119 43 120 Z" fill="#F28C28"/><path d="M56 124 C58 136 58 148 57 160 L59.5 160 L59.5 124 Z" fill="#B8641A"/><path d="M42 176 C42 182 45 186 49 186 C53 186 55 182 55 176 C51 178 46 178 42 176 Z" fill="#1C2128"/><path d="M42 188 C40 204 41 222 44 236 L50 236 C52 222 53 204 52 188 C49 186 45 186 42 188 Z" fill="#6B4220"/><path d="M42 238 C40 244 42 248 48 248 C53 248 54 244 51 238 Z" fill="#1C2128"/></g><path d="M49 124 C46 140 46 156 48 172 M44 60 L41 57 M43 66 L40 63 M45 52 C49 56 54 58 59 58 M33 50 C35 54 36 57 36 60 M46 192 C47 205 47 218 47 232" fill="none" stroke="#0F1216" stroke-width="1" stroke-linecap="round" opacity=".85"/><g transform="translate(120 0) scale(-1 1)"><path d="M49 124 C46 140 46 156 48 172 M44 60 L41 57 M43 66 L40 63 M45 52 C49 56 54 58 59 58 M33 50 C35 54 36 57 36 60 M46 192 C47 205 47 218 47 232" fill="none" stroke="#0F1216" stroke-width="1" stroke-linecap="round" opacity=".85"/></g></g></svg><figcaption>Frente</figcaption></figure><figure class="bodyfig"><svg viewBox="15 3 90 248" role="img" aria-label="Espalda"><g stroke="#0F1216" stroke-width=".9" stroke-linejoin="round"><path d="M60 6 C67 6 71 12 71 20 C71 28 66 34 60 34 C54 34 49 28 49 20 C49 12 53 6 60 6 Z" fill="#1C2128"/><path d="M60 32 L52 38 C47 42 42 44 40 46 L50 50 L60 64 Z" fill="#2C333C"/><path d="M40 45 C32 45 27 53 28 62 C33 60 38 56 44 50 Z" fill="#6B4220"/><path d="M28 64 C26 72 26 82 28 90 C32 90 35 86 36 78 C37 71 35 66 31 63 Z" fill="#6B4220"/><path d="M27 93 C24 103 22 113 22 122 L27 123 C30 114 33 104 35 93 C32 91 29 91 27 93 Z" fill="#2C333C"/><path d="M20 124 C18 130 19 137 23 139 C27 139 28 133 28 125 Z" fill="#1C2128"/><path d="M41 52 C39 66 41 80 47 92 L58 84 L58 66 C52 60 46 56 41 52 Z" fill="#2C333C"/><path d="M48 94 L58 87 L58 112 L48 110 Z" fill="#B8641A"/><path d="M42 112 C39 122 41 133 50 135 C55 135 59 131 59.5 124 L59.5 112 C53 110 47 110 42 112 Z" fill="#F28C28"/><path d="M42 139 C40 152 41 165 44 176 L55 176 C57 162 58 150 57 139 C52 137 47 137 42 139 Z" fill="#B8641A"/><path d="M43 178 C43 183 46 186 49 186 C53 186 55 183 55 178 Z" fill="#1C2128"/><path d="M42 188 C39 198 40 212 44 222 C47 225 51 225 53 219 C54 208 54 197 52 188 C49 186 45 186 42 188 Z" fill="#6B4220"/><path d="M44 226 L52 226 L51 238 L45 238 Z" fill="#1C2128"/><path d="M42 238 C40 244 42 248 48 248 C53 248 54 244 51 238 Z" fill="#1C2128"/><g transform="translate(120 0) scale(-1 1)"><path d="M60 6 C67 6 71 12 71 20 C71 28 66 34 60 34 C54 34 49 28 49 20 C49 12 53 6 60 6 Z" fill="#1C2128"/><path d="M60 32 L52 38 C47 42 42 44 40 46 L50 50 L60 64 Z" fill="#2C333C"/><path d="M40 45 C32 45 27 53 28 62 C33 60 38 56 44 50 Z" fill="#6B4220"/><path d="M28 64 C26 72 26 82 28 90 C32 90 35 86 36 78 C37 71 35 66 31 63 Z" fill="#6B4220"/><path d="M27 93 C24 103 22 113 22 122 L27 123 C30 114 33 104 35 93 C32 91 29 91 27 93 Z" fill="#2C333C"/><path d="M20 124 C18 130 19 137 23 139 C27 139 28 133 28 125 Z" fill="#1C2128"/><path d="M41 52 C39 66 41 80 47 92 L58 84 L58 66 C52 60 46 56 41 52 Z" fill="#2C333C"/><path d="M48 94 L58 87 L58 112 L48 110 Z" fill="#B8641A"/><path d="M42 112 C39 122 41 133 50 135 C55 135 59 131 59.5 124 L59.5 112 C53 110 47 110 42 112 Z" fill="#F28C28"/><path d="M42 139 C40 152 41 165 44 176 L55 176 C57 162 58 150 57 139 C52 137 47 137 42 139 Z" fill="#B8641A"/><path d="M43 178 C43 183 46 186 49 186 C53 186 55 183 55 178 Z" fill="#1C2128"/><path d="M42 188 C39 198 40 212 44 222 C47 225 51 225 53 219 C54 208 54 197 52 188 C49 186 45 186 42 188 Z" fill="#6B4220"/><path d="M44 226 L52 226 L51 238 L45 238 Z" fill="#1C2128"/><path d="M42 238 C40 244 42 248 48 248 C53 248 54 244 51 238 Z" fill="#1C2128"/></g><path d="M50 140 C49 152 49 164 50 175 M47 190 C46 200 47 210 48 220 M46 64 C50 70 54 74 58 76 M33 51 C35 55 36 58 36 61 M50 113 C49 120 50 127 52 133" fill="none" stroke="#0F1216" stroke-width="1" stroke-linecap="round" opacity=".85"/><g transform="translate(120 0) scale(-1 1)"><path d="M50 140 C49 152 49 164 50 175 M47 190 C46 200 47 210 48 220 M46 64 C50 70 54 74 58 76 M33 51 C35 55 36 58 36 61 M50 113 C49 120 50 127 52 133" fill="none" stroke="#0F1216" stroke-width="1" stroke-linecap="round" opacity=".85"/></g></g></svg><figcaption>Espalda</figcaption></figure></div>
+          <div class="legend"><span><i style="background:#2C333C"></i>Fresco</span><span><i style="background:#6B4220"></i>Leve</span><span><i style="background:#B8641A"></i>Media</span><span><i style="background:#F28C28"></i>Alta</span></div>
+          <div class="cd mus">
+            <div><i style="background:#F28C28"></i><b>Cuádriceps y glúteos</b><span>Listos el sábado</span></div>
+            <div><i style="background:#2C333C"></i><b>Espalda y bíceps</b><span>Listos hoy</span></div>
           </div>
-          <div class="tabs"><div class="on"><i></i>Hoy</div><div><i></i>Plan</div><div><i></i>Coach</div><div><i></i>Progreso</div></div>
-        </div></div>
-        <div class="cap"><b>Hoy</b>Vitalidad, sesión ajustada y una acción.</div>
-      </div>
-      <div>
-        <div class="phone tilt"><div class="scr"><div class="island"></div>
-          <div class="sb"><span>21:15</span><span>5G</span></div>
-          <div class="pad">
-            <div class="hdr"><div><small>Objetivo</small><b>Ganar músculo</b></div><div class="av">AM</div></div>
-            <div class="cd rumbo"><div class="arc"></div><b>8</b><small>Rumbo de 10. Subiste 1 punto en 4 semanas.</small></div>
-            <div class="cd"><div class="pil">
-              <div><div class="mini" style="--p:72"><span>72</span></div><small>Vitalidad</small></div>
-              <div><div class="mini" style="--p:64"><span>64</span></div><small>Cardio</small></div>
-              <div><div class="mini" style="--p:88"><span>88</span></div><small>Músculo</small></div>
-              <div><div class="mini" style="--p:79"><span>79</span></div><small>Comida</small></div>
-              <div><div class="mini" style="--p:51"><span>51</span></div><small>Movilidad</small></div>
-              <div><div class="mini" style="--p:0"><span style="color:#6C717A">?</span></div><small>Faltan datos</small></div>
-            </div></div>
-            <div class="cd"><div style="font-size:11px;color:#8F949B">Constancia, últimas 6 semanas</div>
-              <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:62%"></i><i style="height:58%"></i><i class="on" style="height:80%"></i><i class="on" style="height:92%"></i></div></div>
-          </div>
-          <div class="tabs"><div><i></i>Hoy</div><div><i></i>Plan</div><div><i></i>Coach</div><div class="on"><i></i>Progreso</div></div>
-        </div></div>
-        <div class="cap" style="margin-top:2rem"><b>Progreso</b>Seis pilares y una nota de rumbo.</div>
-      </div>
+        </div>
+        <div class="tabs"><div><i></i>Hoy</div><div class="on"><i></i>Cuerpo</div><div><i></i>Coach</div><div><i></i>Progreso</div></div>
+      </div></div>
+      <div class="cap"><b>Cuerpo</b>Qué trabajó y qué está listo.</div>
+    </div>
+    <div class="pcol">
+      <div class="phone"><div class="scr"><div class="island"></div>
+        <div class="sb"><span>21:15</span><span>5G</span></div>
+        <div class="pad">
+          <div class="hdr"><div><small>Objetivo</small><b>Ganar músculo</b></div><div class="av">AM</div></div>
+          <div class="cd rumbo"><div class="arc"></div><b>8</b><small>Rumbo de 10. Subiste 1 punto en 4 semanas.</small></div>
+          <div class="cd"><div class="pil">
+            <div><div class="mini" style="--p:72"><span>72</span></div><small>Vitalidad</small></div>
+            <div><div class="mini" style="--p:64"><span>64</span></div><small>Cardio</small></div>
+            <div><div class="mini" style="--p:88"><span>88</span></div><small>Músculo</small></div>
+            <div><div class="mini" style="--p:79"><span>79</span></div><small>Comida</small></div>
+            <div><div class="mini" style="--p:51"><span>51</span></div><small>Movilidad</small></div>
+            <div><div class="mini" style="--p:0"><span style="color:#6C717A">?</span></div><small>Faltan datos</small></div>
+          </div></div>
+          <div class="cd insight"><small>Tu hallazgo de hoy</small>Cuando te acuestas antes de las 11, tu energía al otro día sube 2 puntos.<em>Según tus últimas 4 semanas de Apple Watch</em></div>
+        </div>
+        <div class="tabs"><div><i></i>Hoy</div><div><i></i>Cuerpo</div><div><i></i>Coach</div><div class="on"><i></i>Progreso</div></div>
+      </div></div>
+      <div class="cap"><b>Progreso</b>Seis pilares, Rumbo y un hallazgo al día.</div>
     </div>
   </div>
 </section>
@@ -490,15 +546,18 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
   <img class="bgimg" src="assets/photos/kettlebell-swing.jpg" alt="">
   <div class="in enter">
     <div class="kicker">Qué lo hace premium</div>
-    <h2 class="title">Premium es <em>cómo se siente.</em></h2>
+    <h2 class="title sm">Premium es <em>cómo se siente.</em></h2>
+    <p class="sub">Reglas que aprendimos del motor de un coach que ya trabaja con datos.</p>
   </div>
-  <div class="in prem enter">
-    <div><b>Suena como su coach</b><span>Se activa solo tras pasar una prueba a ciegas.</span></div>
-    <div><b>Lo delicado, a una persona</b><span>Dolor y emociones siempre llegan al coach.</span></div>
-    <div><b>Cada ajuste, con su dato</b><span>«Dormiste 5 h 20: una serie menos.»</span></div>
-    <div><b>Ningún número inventado</b><span>Si falta un dato, se dice.</span></div>
-    <div><b>La marca es del coach</b><span>Su nombre al frente. IronBear detrás.</span></div>
-    <div><b>Cualquier reloj</b><span>Apple, Garmin, Oura, WHOOP y laboratorios.</span></div>
+  <div class="in prem four enter">
+    <div><b>Dormir mal afecta la técnica, no la fuerza</b><span>La técnica cae cerca de 21% y la fuerza cerca de 3%, solo en pierna. Se quita técnica nueva, no el entreno.</span></div>
+    <div><b>Sin registro no es incumplir</b><span>Un día sin dato genera una pregunta, nunca un castigo.</span></div>
+    <div><b>Cambia el método, no la meta</b><span>Si alguien falla seguido, se le propone algo más fácil.</span></div>
+    <div><b>Gana la regla más prudente</b><span>Si una regla sube la carga y otra la baja, se baja.</span></div>
+    <div><b>Un hallazgo al día, con su fuente</b><span>«Según tus últimas 4 semanas…» Nunca el mismo dos veces.</span></div>
+    <div><b>Escalar no es pausar</b><span>Una señal clínica va a una persona. El resto del plan sigue.</span></div>
+    <div><b>Ningún número inventado</b><span>Si falta un dato, se dice «Faltan datos».</span></div>
+    <div><b>Suena como su coach</b><span>La voz se activa tras pasar una prueba a ciegas.</span></div>
   </div>
 </section>
 
