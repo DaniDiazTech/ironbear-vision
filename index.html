@@ -273,6 +273,27 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 .road b{display:block;font-family:Outfit;font-size:1.15rem;font-weight:800;margin-top:.2rem}
 @media(max-width:900px){.tv{grid-template-columns:1fr}.tv .ar,.tv>div:empty{display:none}.tv .lb{padding-bottom:0;border-bottom:0}.road{grid-template-columns:1fr 1fr}}
 @media(max-width:800px){.phone.tilt{transform:none}}
+
+.cover{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.hero-card{margin:0;position:relative;justify-self:center;width:min(100%,27rem)}
+.hero-card>img:first-child{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;border-radius:1.8rem;box-shadow:0 2rem 4rem rgba(0,0,0,.55);border:1px solid #ffffff1a}
+.hero-card .badge{position:absolute;width:7.5rem;left:-2.5rem;bottom:-1.8rem;filter:drop-shadow(0 1rem 1.5rem rgba(0,0,0,.6))}
+@media(max-height:900px) and (min-width:801px){.hero-card{width:min(100%,22rem)}}
+@media(max-width:900px){.hero-card{width:min(100%,20rem);grid-row:auto}.hero-card .badge{width:5rem;left:-1rem}}
+.pimg{display:block;width:100%;height:7rem;object-fit:cover;object-position:left top;border-radius:.9rem;margin-bottom:1rem;border:1px solid var(--line)}
+.persona:last-child .pimg{object-position:center 35%}
+.place.co{background:linear-gradient(0deg,#1C1610f2 10%,#1C161022 75%),url(assets/photos/hiking-trail-60.jpg) center/cover;color:#F6EEE3;border-color:#1C1610;display:flex;flex-direction:column;justify-content:flex-end;min-height:18rem}
+.place.co small{color:var(--orange2)}
+.place.co p{color:#E3D9CC}
+.exn{display:flex;gap:8px;align-items:center}
+.exn img{width:28px;height:28px;border-radius:8px;object-fit:cover;background:#222}
+#premium .bgimg{position:absolute;top:0;right:0;width:60%;height:100%;object-fit:cover;z-index:-1;opacity:.4;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+#premium .prem div{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(6px)}
+.head8{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.shots{margin:0;display:flex;gap:.6rem;align-items:flex-end;position:relative}
+.shots img{height:9rem;border-radius:.7rem;box-shadow:0 1rem 2rem rgba(60,40,20,.25);border:1px solid #00000022}
+.shots figcaption{position:absolute;top:-1.5rem;left:0;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B85F08;white-space:nowrap}
+@media(max-width:700px){.shots img{height:5.5rem}}
 </style>
 </head>
 <body>
@@ -292,7 +313,7 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
     <p class="sub">El software premium para coaches de alto nivel y sus clientes.</p>
     <div class="trio"><span><b>El código</b> decide</span><span><b>La IA</b> redacta</span><span><b>El coach</b> firma</span></div>
   </div>
-  <img class="bear enter" src="assets/bear.png" alt="Oso de IronBear">
+  <figure class="hero-card enter"><img src="assets/photos/barbell-deadlift.jpg" alt="Atleta haciendo peso muerto en un gimnasio oscuro"><img class="badge" src="assets/bear.png" alt="Oso de IronBear"></figure>
 </section>
 
 <!-- 2 -->
@@ -302,10 +323,10 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
     <h2 class="title">Coaches premium y <em>quienes pueden pagarlos.</em></h2>
   </div>
   <div class="in who enter">
-    <div class="persona"><div class="role">El que nos paga</div><h3>El coach premium</h3>
+    <div class="persona"><img class="pimg" src="assets/product/coach-clients-es-dark-wide-v1.webp" alt="Lista de clientes en IronBear Coach"><div class="role">El que nos paga</div><h3>El coach premium</h3>
       <ul><li>Método propio y resultados</li><li>Agenda llena con 40 a 60 clientes</li><li>No quiere perder su voz al crecer</li></ul></div>
     <div class="link">+</div>
-    <div class="persona"><div class="role">El que lo vive</div><h3>Su cliente</h3>
+    <div class="persona"><img class="pimg" src="assets/photos/goblet-squat.jpg" alt="Clienta entrenando sentadilla goblet"><div class="role">El que lo vive</div><h3>Su cliente</h3>
       <ul><li>Puede pagar un coach premium</li><li>Usa reloj, anillo o exámenes</li><li>Quiere atención diaria, no un PDF</li></ul></div>
   </div>
   <p class="in notfor enter"><b>Por ahora no:</b> gimnasios masivos, apps sin coach ni vendedores de plantillas.</p>
@@ -318,7 +339,7 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
     <h2 class="title">Aprendemos en Colombia. <em>Crecemos en Estados Unidos.</em></h2>
   </div>
   <div class="in map enter">
-    <div class="place"><small>Hoy</small><h3>Colombia</h3><p>Laboratorio con coaches socios. Ciclos rápidos, en español.</p></div>
+    <div class="place co"><small>Hoy</small><h3>Colombia</h3><p>Laboratorio con coaches socios. Ciclos rápidos, en español.</p></div>
     <div class="place us"><small>Meta</small>
       <div class="big">370.100</div>
       <p>entrenadores de fitness en Estados Unidos, el mercado más grande.</p>
@@ -351,7 +372,7 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
             <div class="cd ses">
               <div style="display:flex;justify-content:space-between"><h4>Fuerza: pierna</h4><small style="color:#8F949B">48 min</small></div>
               <div class="adj">Dormiste 5 h 20: una serie menos en pierna.</div>
-              <div class="ex"><span>Sentadilla goblet</span><span><s>4</s> 3 × 8</span></div>
+              <div class="ex"><span class="exn"><img src="assets/thumbs/goblet-squat.webp" alt="">Sentadilla goblet</span><span><s>4</s> 3 × 8</span></div>
               <div class="go">Empezar</div>
             </div>
             <div class="cd act"><div class="ck"></div><div><b>Tu acción de hoy</b><small>Acuéstate antes de las 11</small></div></div>
@@ -466,6 +487,7 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 
 <!-- 7 -->
 <section class="slide ink" id="premium">
+  <img class="bgimg" src="assets/photos/kettlebell-swing.jpg" alt="">
   <div class="in enter">
     <div class="kicker">Qué lo hace premium</div>
     <h2 class="title">Premium es <em>cómo se siente.</em></h2>
@@ -482,9 +504,10 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 
 <!-- 8 -->
 <section class="slide cream" id="hoy-y-vision">
-  <div class="in enter">
-    <div class="kicker">Dónde estamos y a dónde vamos</div>
-    <h2 class="title">De aquí, <em>a allá.</em></h2>
+  <div class="in head8 enter">
+    <div><div class="kicker">Dónde estamos y a dónde vamos</div>
+    <h2 class="title">De aquí, <em>a allá.</em></h2></div>
+    <figure class="shots"><img src="assets/product/coach-clients-es-dark-wide-v1.webp" alt="IronBear Coach hoy"><img src="assets/product/fitness-today-es-dark-phone-v1.webp" alt="IronBear Fitness hoy"><figcaption>Ya funciona hoy: Coach y Fitness</figcaption></figure>
   </div>
   <div class="in enter">
     <div class="tv">
