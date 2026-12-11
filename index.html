@@ -275,11 +275,11 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 @media(max-width:800px){.phone.tilt{transform:none}}
 
 .cover{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-.hero-card{margin:0;position:relative;justify-self:center;width:min(100%,27rem)}
-.hero-card>img:first-child{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;border-radius:1.8rem;box-shadow:0 2rem 4rem rgba(0,0,0,.55);border:1px solid #ffffff1a}
+.hero-card{margin:0;position:relative;justify-self:center;max-width:100%}
+.hero-card>img:first-child{display:block;height:min(34rem,calc(100dvh - 12rem));width:auto;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% center;border-radius:1.8rem;box-shadow:0 2rem 4rem rgba(0,0,0,.55);border:1px solid #ffffff1a}
 .hero-card .badge{position:absolute;width:7.5rem;left:-2.5rem;bottom:-1.8rem;filter:drop-shadow(0 1rem 1.5rem rgba(0,0,0,.6))}
-@media(max-height:900px) and (min-width:801px){.hero-card{width:min(100%,22rem)}}
-@media(max-width:900px){.hero-card{width:min(100%,20rem);grid-row:auto}.hero-card .badge{width:5rem;left:-1rem}}
+
+@media(max-width:900px){.hero-card>img:first-child{height:auto;width:min(100%,20rem)}.hero-card{grid-row:auto}.hero-card .badge{width:5rem;left:-1rem}}
 .pimg{display:block;width:100%;height:7rem;object-fit:cover;object-position:left top;border-radius:.9rem;margin-bottom:1rem;border:1px solid var(--line)}
 .persona:last-child .pimg{object-position:center 35%}
 .place.co{background:linear-gradient(0deg,#1C1610f2 10%,#1C161022 75%),url(assets/photos/hiking-trail-60.jpg) center/cover;color:#F6EEE3;border-color:#1C1610;display:flex;flex-direction:column;justify-content:flex-end;min-height:18rem}
@@ -337,6 +337,11 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
 .prem.four span{font-size:.92rem}
 @media(max-width:1000px){.prem.four{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.prem.four{grid-template-columns:1fr}}
+
+.fitbox{transform-origin:top left;display:grid;align-content:center;gap:clamp(1rem,2.4vw,2rem);width:100%;min-width:0}
+.slide.cover{grid-template-columns:minmax(0,1fr)}
+.cover>.fitbox{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+@media(max-width:900px){.cover>.fitbox{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -614,11 +619,34 @@ h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0}
     progress.max=slides.length;progress.value=i+1;
     counter.textContent=(i+1)+' / '+slides.length;
     if(push)history.replaceState(null,'','#'+slides[i].id);
+    fit();
   }
+  slides.forEach(function(sl){
+    var box=document.createElement('div');box.className='fitbox';
+    [].slice.call(sl.childNodes).forEach(function(c){if(!(c.classList&&c.classList.contains('bgimg')))box.appendChild(c)});
+    sl.appendChild(box);
+  });
+  function fit(){
+    var sl=slides[current];if(!sl)return;
+    var box=sl.querySelector('.fitbox'),z=1;
+    box.style.transform='';box.style.width='';box.style.marginBottom='';
+    if(innerWidth<801||innerWidth<innerHeight)return;
+    for(var n=0;n<4;n++){
+      var over=deck.scrollHeight/deck.clientHeight;
+      if(over<=1.002)break;
+      z=Math.max(z/over*0.985,.45);
+      box.style.width=(100/z)+'%';box.style.transform='scale('+z+')';box.style.marginBottom='0';
+      box.style.marginBottom=(-box.offsetHeight*(1-z))+'px';
+    }
+    box.dataset.z=z;
+  }
+  window.__go=function(i){go(i,false);return deck.scrollHeight-deck.clientHeight};
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,80)});
+  document.fonts&&document.fonts.ready.then(fit);
+  sync();
   function sync(){var id=location.hash.slice(1);var i=id?slides.findIndex(function(s){return s.id===id}):0;go(Math.max(i,0),false)}
   function toggleFs(){if(document.fullscreenElement)document.exitFullscreen().catch(function(){});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})}
   fs.hidden=!document.fullscreenEnabled;
-  sync();
   window.addEventListener('hashchange',sync);
   prev.addEventListener('click',function(){go(current-1,true)});
   next.addEventListener('click',function(){go(current+1,true)});
