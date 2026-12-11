@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IronBear Visión</title>
+<meta name="description" content="Hacia dónde va IronBear: el método y la voz del coach, a escala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1014; --bg2:#15181D; --card:#1A1D22; --card2:#22262D; --line:#2C3138;
+  --ink:#F4F1EC; --ink2:#B9B4AC; --ink3:#7E7A74;
+  --orange:#E47A12; --orange2:#F59A3D; --orangeSoft:rgba(228,122,18,.14);
+  --green:#3FB37F; --yellow:#E9B949; --red:#E0654F; --blue:#6EA8FE;
+  --paper:#FCFBF9; --paper2:#F5F2EC; --paperLine:#E7E2D9; --paperInk:#17120C; --paperInk2:#6B645A;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.display{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:120px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange2);margin-bottom:18px}
+h2{font-size:clamp(34px,5vw,56px);font-weight:700;max-width:860px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--ink2);max-width:720px;margin-top:22px}
+.muted{color:var(--ink3)}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr} section{padding:80px 0} .wrap{padding:0 16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.card h3{font-size:22px;margin-bottom:10px}
+.card p{color:var(--ink2);font-size:16px}
+.num{font-family:Outfit;font-size:44px;font-weight:700;color:var(--ink);line-height:1}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--orangeSoft);color:var(--orange2)}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,16,20,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Outfit;font-weight:700;font-size:19px}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--orange);display:grid;place-items:center;color:#17120C;font-weight:800;font-size:15px}
+nav.top ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--ink2)}
+nav.top ul a{text-decoration:none} nav.top ul a:hover{color:var(--ink)}
+@media(max-width:900px){nav.top ul{display:none}}
+
+/* hero */
+.hero{padding:180px 0 120px;border-top:none;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:900px;height:900px;background:radial-gradient(circle,rgba(228,122,18,.22),transparent 60%);pointer-events:none}
+.hero h1{font-size:clamp(48px,8.4vw,104px);font-weight:800;max-width:980px}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{font-size:clamp(19px,2.2vw,24px);max-width:760px}
+.chain{display:flex;flex-wrap:wrap;gap:12px;margin-top:48px}
+.chain div{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:14px 18px;font-size:15px}
+.chain b{display:block;font-family:Outfit;font-size:20px;color:var(--ink)}
+.chain span{color:var(--ink3)}
+
+/* loop diagram */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;position:relative}
+.loop .step{padding:28px 24px;border:1px solid var(--line);background:var(--card);position:relative}
+.loop .step:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+.loop .step:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.loop .step + .step{border-left:none}
+.loop .k{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase}
+.loop h3{font-size:26px;margin:8px 0 10px}
+.loop p{color:var(--ink2);font-size:15px}
+.loop .who{margin-top:16px;font-size:13px;font-weight:600}
+.loop .step.hl{background:linear-gradient(180deg,rgba(228,122,18,.16),var(--card))}
+@media(max-width:900px){.loop{grid-template-columns:1fr 1fr}.loop .step{border-radius:0!important;border:1px solid var(--line)!important}}
+@media(max-width:640px){.loop{grid-template-columns:1fr}}
+
+/* phones */
+.stage{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:64px}
+.phoneCol{display:flex;flex-direction:column;align-items:center;gap:18px;max-width:330px}
+.phoneCol .cap{font-size:15px;color:var(--ink2);text-align:center}
+.phoneCol .cap b{display:block;color:var(--ink);font-family:Outfit;font-size:19px;margin-bottom:4px}
+.phone{width:310px;height:720px;border-radius:46px;background:#000;padding:10px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 1px #3a3f47 inset;position:relative;flex-shrink:0}
+.screen{width:100%;height:100%;border-radius:37px;background:var(--paper);color:var(--paperInk);overflow:hidden;position:relative;font-size:13px;line-height:1.4}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:5}
+.sb{display:flex;justify-content:space-between;padding:16px 26px 0;font-size:13px;font-weight:600;height:46px}
+.scr{padding:4px 16px 16px;height:calc(100% - 46px - 64px);overflow:hidden}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:64px;border-top:1px solid var(--paperLine);background:rgba(252,251,249,.96);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;font-size:10px;color:var(--paperInk2)}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar i{width:20px;height:20px;border-radius:6px;background:var(--paperLine);display:block}
+.tabbar .on{color:var(--orange);font-weight:600}.tabbar .on i{background:var(--orange)}
+.pt{font-family:Outfit;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
+.ps{color:var(--paperInk2);font-size:12px;margin-bottom:12px}
+.pc{background:#fff;border:1px solid var(--paperLine);border-radius:16px;padding:12px;margin-bottom:10px}
+.pc h4{font-family:Outfit;font-size:15px;font-weight:600;margin-bottom:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sig div{background:var(--paper2);border-radius:10px;padding:7px 8px}
+.sig small{display:block;font-size:10px;color:var(--paperInk2)}
+.sig b{font-size:14px}
+.adj{background:#FFF4E8;border:1px solid #F6D6B3;border-radius:12px;padding:9px 10px;margin:8px 0;font-size:12px;color:#5A3510}
+.adj b{color:#3D1F0A}
+.btn{display:block;text-align:center;background:var(--paperInk);color:#fff;border-radius:12px;padding:10px;font-weight:600;font-size:13px}
+.btn.o{background:var(--orange);color:#17120C}
+.ex{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--paper2);font-size:12px}
+.ex:last-child{border:none}
+.ex s{color:#B0A89C}
+.bub{max-width:82%;padding:8px 11px;border-radius:16px;margin-bottom:8px;font-size:12.5px}
+.bub.me{background:var(--orange);color:#17120C;margin-left:auto;border-bottom-right-radius:5px}
+.bub.co{background:#fff;border:1px solid var(--paperLine);border-bottom-left-radius:5px}
+.meta{font-size:10px;color:var(--paperInk2);margin:-4px 0 8px}
+.meta.r{text-align:right}
+.hold{background:var(--paper2);border:1px dashed #CFC6B8;border-radius:12px;padding:9px 10px;font-size:11.5px;color:var(--paperInk2);margin-bottom:8px}
+.bar{height:7px;border-radius:9px;background:var(--paper2);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--orange)}
+.pil{margin-bottom:9px;font-size:12px}
+.ring{width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--orange) 0 80%,var(--paper2) 0);display:grid;place-items:center}
+.ring div{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:Outfit;font-size:28px;font-weight:700}
+
+/* desktop */
+.desk{margin-top:64px;border-radius:18px;background:#000;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px #3a3f47 inset}
+.dscreen{border-radius:10px;background:var(--paper);color:var(--paperInk);overflow:hidden;font-size:13px;line-height:1.45}
+.dtop{height:34px;background:var(--paper2);border-bottom:1px solid var(--paperLine);display:flex;align-items:center;gap:7px;padding:0 14px}
+.dtop i{width:11px;height:11px;border-radius:50%;background:#D9D2C6}
+.dtop span{margin-left:14px;font-size:11px;color:var(--paperInk2);background:#fff;border:1px solid var(--paperLine);border-radius:7px;padding:3px 12px}
+.dapp{display:grid;grid-template-columns:190px 1fr;min-height:560px}
+.side{background:#F7F4EF;border-right:1px solid var(--paperLine);padding:16px 12px}
+.side .b{display:flex;gap:8px;align-items:center;font-family:Outfit;font-weight:700;font-size:15px;margin-bottom:20px;padding:0 6px}
+.side .b .mark{width:22px;height:22px;font-size:12px;border-radius:6px}
+.side a{display:flex;justify-content:space-between;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--paperInk2);font-weight:500;margin-bottom:2px}
+.side a.on{background:#fff;color:var(--paperInk);box-shadow:0 1px 0 var(--paperLine)}
+.side a em{font-style:normal;font-size:11px;background:var(--orange);color:#17120C;border-radius:99px;padding:0 7px;font-weight:700}
+.main{padding:22px 24px;overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.dh h4{font-family:Outfit;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.dh p{color:var(--paperInk2);font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:600;border:1px solid var(--paperLine);border-radius:99px;padding:4px 10px;background:#fff;color:var(--paperInk2)}
+.chip.on{background:var(--paperInk);color:#fff;border-color:var(--paperInk)}
+.inbox{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.thread{background:#fff;border:1px solid var(--paperLine);border-radius:14px;overflow:hidden}
+.ti{padding:11px 13px;border-bottom:1px solid var(--paper2);display:grid;grid-template-columns:30px 1fr;gap:10px}
+.ti.on{background:#FFF7EE}
+.av{width:30px;height:30px;border-radius:50%;background:#E8DFD2;display:grid;place-items:center;font-weight:700;font-size:11px;color:#5A4A35}
+.ti b{font-size:12.5px} .ti p{font-size:11.5px;color:var(--paperInk2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;display:inline-block;margin-top:3px}
+.st.auto{background:#E4F4EC;color:#1E7A50}.st.drf{background:#FFF1DE;color:#9A5A0E}.st.you{background:#FBE5E0;color:#A63E2A}
+.detail{background:#fff;border:1px solid var(--paperLine);border-radius:14px;padding:16px}
+.ctx{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.ctx span{font-size:11px;background:var(--paper2);border-radius:7px;padding:3px 8px;color:var(--paperInk2)}
+.draft{border:1.5px solid var(--orange);border-radius:12px;padding:12px;background:#FFFBF6;margin-top:10px}
+.draft .lab{font-size:11px;font-weight:700;color:#9A5A0E;margin-bottom:6px;display:flex;justify-content:space-between}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts span{font-size:12px;font-weight:600;padding:8px 12px;border-radius:9px;border:1px solid var(--paperLine);background:#fff}
+.acts span.p{background:var(--paperInk);color:#fff;border-color:var(--paperInk)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--paperLine);border-radius:14px;padding:16px}
+.box h5{font-family:Outfit;font-size:15px;margin-bottom:8px}
+.quote{border-left:3px solid var(--orange);padding:6px 10px;background:#FFF7EE;border-radius:0 8px 8px 0;font-size:12px;margin:8px 0;color:#5A3510}
+.rule{border:1px solid var(--paperLine);border-radius:11px;padding:10px 12px;margin-bottom:8px}
+.rule .row b{font-size:12.5px}
+.rule small{color:var(--paperInk2);font-size:11px}
+.ok{font-size:10px;font-weight:700;color:#1E7A50;background:#E4F4EC;border-radius:6px;padding:1px 6px}
+.pend{font-size:10px;font-weight:700;color:#9A5A0E;background:#FFF1DE;border-radius:6px;padding:1px 6px}
+.mx{width:100%;border-collapse:collapse;font-size:12px}
+.mx td,.mx th{padding:8px 6px;border-bottom:1px solid var(--paper2);text-align:left}
+.mx th{font-size:10.5px;color:var(--paperInk2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.lv{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px}
+.lv.a{background:#E4F4EC;color:#1E7A50}.lv.d{background:#FFF1DE;color:#9A5A0E}.lv.h{background:#FBE5E0;color:#A63E2A}
+.att{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.att .box b{font-family:Outfit;font-size:26px;display:block}
+.att .box small{color:var(--paperInk2);font-size:11px}
+@media(max-width:900px){.dapp{grid-template-columns:1fr}.side{display:none}.inbox,.two{grid-template-columns:1fr}.att{grid-template-columns:1fr 1fr}}
+.deskCap{display:grid;grid-template-columns:1fr 2fr;gap:30px;margin-top:28px;color:var(--ink2);font-size:16px}
+.deskCap b{color:var(--ink);font-family:Outfit;font-size:22px;display:block}
+@media(max-width:640px){.deskCap{grid-template-columns:1fr}}
+.scroller{overflow-x:auto}
+
+/* decision */
+.opt{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--card)}
+.opt.rec{border-color:var(--orange);background:linear-gradient(180deg,rgba(228,122,18,.1),var(--card))}
+.opt h3{font-size:22px;margin:10px 0}
+.opt ul{list-style:none;margin-top:12px}
+.opt li{padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.opt li b{color:var(--ink)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px}
+.levels div{padding:24px;border:1px solid var(--line);background:var(--card)}
+.levels div+div{border-left:none}
+.levels div:first-child{border-radius:var(--radius) 0 0 var(--radius)}
+.levels div:last-child{border-radius:0 var(--radius) var(--radius) 0}
+.levels h4{font-family:Outfit;font-size:20px;margin:8px 0}
+.levels p{color:var(--ink2);font-size:15px}
+@media(max-width:900px){.levels{grid-template-columns:1fr}.levels div{border:1px solid var(--line)!important;border-radius:0!important}}
+
+/* pricing */
+.price{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--card);display:flex;flex-direction:column}
+.price.hl{border-color:var(--orange)}
+.price .amt{font-family:Outfit;font-size:46px;font-weight:700;margin:14px 0 2px}
+.price .amt small{font-size:16px;color:var(--ink3);font-weight:500}
+.price ul{list-style:none;margin-top:18px;font-size:15px;color:var(--ink2)}
+.price li{padding:8px 0;border-top:1px solid var(--line)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.ph{border-top:3px solid var(--line);padding-top:20px}
+.ph.now{border-color:var(--orange)}
+.ph .when{font-size:13px;font-weight:700;color:var(--orange2);letter-spacing:.06em;text-transform:uppercase}
+.ph h3{font-size:22px;margin:8px 0 12px}
+.ph ul{list-style:none;font-size:15px;color:var(--ink2)}
+.ph li{padding:6px 0;border-top:1px solid var(--line)}
+.ph .m{margin-top:14px;font-size:13px;color:var(--ink)}
+.ph .m span{color:var(--ink3);display:block}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.road{grid-template-columns:1fr}}
+
+/* questions */
+.q{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:28px 0;border-top:1px solid var(--line)}
+.q .n{font-family:Outfit;font-size:30px;font-weight:700;color:var(--orange)}
+.q h3{font-size:23px;margin-bottom:8px}
+.q p{color:var(--ink2);font-size:16px;max-width:780px}
+.q .rec{margin-top:12px;font-size:15px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:780px}
+.q .rec b{color:var(--orange2)}
+
+.principles{counter-reset:p;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:48px}
+.principles div{padding:22px 0;border-top:1px solid var(--line);counter-increment:p}
+.principles h3{font-size:21px;margin-bottom:6px}
+.principles h3:before{content:counter(p,decimal-leading-zero);color:var(--orange);margin-right:12px;font-size:15px;vertical-align:middle}
+.principles p{color:var(--ink2);font-size:15.5px}
+@media(max-width:640px){.principles{grid-template-columns:1fr}}
+
+footer{padding:80px 0;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+.big{font-family:Outfit;font-size:clamp(36px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink);margin-bottom:28px}
+.big em{font-style:normal;color:var(--orange)}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <div class="brand"><div class="mark">I</div>IronBear</div>
+  <ul>
+    <li><a href="#tesis">Tesis</a></li>
+    <li><a href="#cliente">Cliente</a></li>
+    <li><a href="#coach">Coach</a></li>
+    <li><a href="#voz">La voz</a></li>
+    <li><a href="#precio">Precio</a></li>
+    <li><a href="#ruta">Ruta</a></li>
+    <li><a href="#decisiones">Decisiones</a></li>
+  </ul>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Visión 2027. Borrador para conversar</div>
+  <h1>Tu método.<br>Tu voz.<br><em>Doscientos clientes.</em></h1>
+  <p class="lead">IronBear es el software premium para coaches de alto nivel. Conecta todos los datos de cada cliente, aplica el método del coach todos los días y le escribe a cada persona como lo haría su coach. El coach se queda con lo que solo él sabe hacer.</p>
+  <div class="chain">
+    <div><b>El código decide</b><span>Reglas del método, siempre iguales</span></div>
+    <div><b>La IA redacta</b><span>En la voz del coach</span></div>
+    <div><b>El coach firma</b><span>Lo difícil siempre es suyo</span></div>
+  </div>
+</div></header>
+
+<!-- PROBLEMA -->
+<section id="problema"><div class="wrap">
+  <div class="eyebrow">El problema</div>
+  <h2>Los mejores coaches tienen un techo, y no es el talento.</h2>
+  <p class="lead">Un coach con método y resultados llena su agenda rápido. A partir de ahí crece contratando asistentes que no suenan como él, o bajando la calidad. Las dos opciones le cuestan la marca.</p>
+  <div class="grid g3" style="margin-top:56px">
+    <div class="card"><div class="num">40 a 60</div><p style="margin-top:12px">clientes es el techo típico de un coach 1 a 1 que responde personalmente cada mensaje.</p></div>
+    <div class="card"><div class="num">US$ 1.000+</div><p style="margin-top:12px">al mes cuesta cada coach asistente. Atiende bien, pero el cliente pagó por el coach principal.</p></div>
+    <div class="card"><div class="num">Horas</div><p style="margin-top:12px">cada semana en Canva, PDFs, hojas de cálculo y WhatsApp. Trabajo que no usa el criterio del coach.</p></div>
+  </div>
+</div></section>
+
+<!-- TESIS -->
+<section id="tesis"><div class="wrap">
+  <div class="eyebrow">La tesis</div>
+  <h2>Un lazo diario que corre solo, con el coach al mando.</h2>
+  <p class="lead">Cada dato nuevo (la noche del reloj, un chequeo, una sesión) puede cambiar la sesión de hoy. Las decisiones salen de reglas que el coach aprobó. La IA solo explica lo que ya se decidió, y nunca inventa un número.</p>
+  <div class="loop">
+    <div class="step"><div class="k">1 Datos</div><h3>Todo conectado</h3><p>Reloj, anillo, Apple Health, Health Connect, chequeos, registro de sesiones y exámenes. Un dato que falta se muestra como faltante, nunca como cero.</p><div class="who muted">Cliente y dispositivos</div></div>
+    <div class="step"><div class="k">2 Motor</div><h3>El método del coach</h3><p>Reglas deterministas que se pueden probar: recuperación, carga, adherencia y seguridad. Si dos reglas chocan, gana la más conservadora.</p><div class="who muted">Código, versionado</div></div>
+    <div class="step hl"><div class="k">3 Voz</div><h3>Como el coach</h3><p>Una IA entrenada con las conversaciones reales del coach redacta cada mensaje. Pasa por un validador; si falla, sale una plantilla segura.</p><div class="who" style="color:var(--orange2)">Lo nuevo de IronBear</div></div>
+    <div class="step"><div class="k">4 Coach</div><h3>Criterio humano</h3><p>Aprueba el método, revisa lo que el sistema le escala y hace las sesiones 1 a 1. Dolor, lesión, emociones y precios siempre llegan a él.</p><div class="who muted">Coach</div></div>
+  </div>
+</div></section>
+
+<!-- CLIENTE -->
+<section id="cliente"><div class="wrap">
+  <div class="eyebrow">Experiencia del cliente: IronBear Fitness</div>
+  <h2>El cliente siente que su coach lo está mirando todos los días.</h2>
+  <p class="lead">Abre la app y sabe qué hacer hoy, por qué, y que alguien está pendiente. Cada ajuste se explica en una línea con su dato.</p>
+
+  <div class="stage">
+    <!-- Phone 1: Hoy -->
+    <div class="phoneCol">
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="sb"><span>6:42</span><span>●●● 5G</span></div>
+        <div class="scr">
+          <div class="pt">Hoy</div>
+          <div class="ps">Jueves 11 de diciembre</div>
+          <div class="pc" style="background:#17120C;color:#fff;border:none">
+            <div style="font-size:11px;opacity:.7;margin-bottom:4px">Mensaje de Andrés</div>
+            <div style="font-size:13px">Buenos días Laura. Dormiste poco, así que hoy vamos con calma en pierna. Confírmame y te muestro la rutina.</div>
+          </div>
+          <div class="pc">
+            <div class="row"><h4>Recuperación</h4><span style="font-size:12px;font-weight:600"><span class="dot" style="background:var(--yellow)"></span>Amarillo</span></div>
+            <div class="sig">
+              <div><small>Sueño</small><b>5 h 20</b><small style="color:#B5552F">Bajo tu media</small></div>
+              <div><small>HRV</small><b>52 ms</b><small>En tu rango</small></div>
+              <div><small>Pulso reposo</small><b>56</b><small>En tu rango</small></div>
+            </div>
+          </div>
+          <div class="pc">
+            <div class="row"><h4>Fuerza: tren inferior</h4><span style="font-size:11px;color:var(--paperInk2)">48 min</span></div>
+            <div class="adj"><b>Ajustado hoy.</b> Dormiste 5 h 20: quitamos una serie de pierna y no hay técnica nueva.</div>
+            <div class="ex"><span>Sentadilla goblet</span><span><s>4</s> 3 × 8</span></div>
+            <div class="ex"><span>Peso muerto rumano</span><span><s>4</s> 3 × 10</span></div>
+            <div style="height:8px"></div>
+            <div class="btn o">Empezar sesión</div>
+          </div>
+        </div>
+        <div class="tabbar"><div class="on"><i></i>Hoy</div><div><i></i>Plan</div><div><i></i>Coach</div><div><i></i>Progreso</div></div>
+      </div></div>
+      <div class="cap"><b>Hoy</b>Un mensaje por la mañana, el semáforo del día y la sesión ya ajustada por las reglas del coach.</div>
+    </div>
+
+    <!-- Phone 2: Chat -->
+    <div class="phoneCol">
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="sb"><span>19:08</span><span>●●● 5G</span></div>
+        <div class="scr">
+          <div class="row" style="margin:6px 0 14px">
+            <div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:36px;height:36px">AM</div><div><div style="font-family:Outfit;font-weight:600;font-size:16px">Andrés Mejía</div><div style="font-size:11px;color:var(--paperInk2)">Tu coach y su asistente</div></div></div>
+          </div>
+          <div class="bub me">Listo la sesión!! La búlgara me mató jaja</div>
+          <div class="meta r">18:41</div>
+          <div class="bub co">Jaja así es como tiene que ser 💪 Vi tu RPE en 9 y dormiste poco, entonces mañana movilidad y el sábado volvemos con todo. ¿Cómo sentiste la rodilla?</div>
+          <div class="meta">18:43</div>
+          <div class="bub me">Bien en la sesión pero al bajar escaleras me molesta un poco</div>
+          <div class="meta r">19:05</div>
+          <div class="hold"><b style="color:var(--paperInk)">Andrés te responde personalmente.</b><br>Le avisamos y suele contestar en menos de 2 horas. Mientras tanto, evita saltos y escaleras con carga.</div>
+          <div class="bub co" style="opacity:.55">Escribiendo...</div>
+        </div>
+        <div class="tabbar"><div><i></i>Hoy</div><div><i></i>Plan</div><div class="on"><i></i>Coach</div><div><i></i>Progreso</div></div>
+      </div></div>
+      <div class="cap"><b>Coach</b>Respuestas en minutos y en su tono. Cuando aparece dolor, la IA no responde: le pasa la conversación al coach.</div>
+    </div>
+
+    <!-- Phone 3: Progreso -->
+    <div class="phoneCol">
+      <div class="phone"><div class="screen"><div class="notch"></div>
+        <div class="sb"><span>21:15</span><span>●●● 5G</span></div>
+        <div class="scr">
+          <div class="pt">Progreso</div>
+          <div class="ps">Objetivo: ganar músculo</div>
+          <div class="pc" style="display:flex;gap:14px;align-items:center">
+            <div class="ring"><div>8</div></div>
+            <div><h4>Rumbo 8 de 10</h4><div style="font-size:12px;color:var(--paperInk2)">Vas bien hacia tu objetivo. Subiste 1 punto en 4 semanas.</div></div>
+          </div>
+          <div class="pc">
+            <div class="pil"><div class="row"><span>Vitalidad</span><b>72</b></div><div class="bar"><i style="width:72%"></i></div></div>
+            <div class="pil"><div class="row"><span>Cardio</span><b>64</b></div><div class="bar"><i style="width:64%"></i></div></div>
+            <div class="pil"><div class="row"><span>Músculo</span><b>88</b></div><div class="bar"><i style="width:88%"></i></div></div>
+            <div class="pil"><div class="row"><span>Alimentación</span><b>79</b></div><div class="bar"><i style="width:79%"></i></div></div>
+            <div class="pil"><div class="row"><span>Movilidad</span><b>51</b></div><div class="bar"><i style="width:51%"></i></div></div>
+            <div class="pil" style="margin:0"><div class="row"><span>Biomarcadores</span><span style="color:var(--paperInk2)">Faltan datos</span></div><div class="bar"></div></div>
+          </div>
+          <div class="pc" style="background:#FFF7EE;border-color:#F6D6B3">
+            <h4>Patrón tuyo</h4>
+            <div style="font-size:12px">Según tus últimas 4 semanas, cuando te acuestas antes de las 11 tu energía al otro día sube 2 puntos.</div>
+          </div>
+        </div>
+        <div class="tabbar"><div><i></i>Hoy</div><div><i></i>Plan</div><div><i></i>Coach</div><div class="on"><i></i>Progreso</div></div>
+      </div></div>
+      <div class="cap"><b>Progreso</b>Seis pilares y una nota de rumbo. Lo que no se ha medido dice «Faltan datos», nunca un número inventado.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- COACH -->
+<section id="coach"><div class="wrap">
+  <div class="eyebrow">Experiencia del coach: IronBear Coach</div>
+  <h2>El coach trabaja una bandeja, no doscientos chats.</h2>
+  <p class="lead">Lo rutinario ya salió en su voz. Lo que necesita criterio llega como borrador listo para aprobar. Lo delicado llega solo a él.</p>
+
+  <div class="scroller"><div class="desk"><div class="dscreen">
+    <div class="dtop"><i></i><i></i><i></i><span>coach.ironbear.app/bandeja</span></div>
+    <div class="dapp">
+      <div class="side">
+        <div class="b"><div class="mark">I</div>IronBear Coach</div>
+        <a>Hoy</a><a class="on">Bandeja <em>7</em></a><a>Clientes</a><a>Planes</a><a>Mi método</a><a>Mi voz</a><a>Equipo</a>
+      </div>
+      <div class="main">
+        <div class="att">
+          <div class="box"><b>143</b><small>Mensajes enviados en tu voz hoy</small></div>
+          <div class="box"><b>4</b><small>Borradores para aprobar</small></div>
+          <div class="box"><b style="color:#A63E2A">3</b><small>Para ti, sin respuesta de la IA</small></div>
+          <div class="box"><b>6 min</b><small>Tiempo de respuesta mediano</small></div>
+        </div>
+        <div class="inbox">
+          <div class="thread">
+            <div class="ti on"><div class="av">LG</div><div><b>Laura Gómez</b><p>Bien en la sesión pero al bajar escaleras...</p><span class="st you">Para ti: dolor</span></div></div>
+            <div class="ti"><div class="av">SR</div><div><b>Sebastián Ríos</b><p>Me voy de viaje 5 días sin gym, ¿qué hago?</p><span class="st drf">Borrador listo</span></div></div>
+            <div class="ti"><div class="av">VC</div><div><b>Valentina Cruz</b><p>¿Puedo mover la sesión del sábado al domingo?</p><span class="st auto">Respondido en tu voz</span></div></div>
+            <div class="ti"><div class="av">MP</div><div><b>Mateo Pardo</b><p>Este mes no he podido pagar, ¿me esperas?</p><span class="st you">Para ti: pagos</span></div></div>
+            <div class="ti"><div class="av">JA</div><div><b>Juliana Arango</b><p>Hoy amanecí con 3/10, cero energía</p><span class="st drf">Borrador listo</span></div></div>
+            <div class="ti"><div class="av">DT</div><div><b>Daniel Torres</b><p>Listo el fondo de 14 km 🔥</p><span class="st auto">Respondido en tu voz</span></div></div>
+          </div>
+          <div class="detail">
+            <div class="row"><b style="font-family:Outfit;font-size:17px">Laura Gómez</b><span class="st you">Escalado: posible lesión</span></div>
+            <div class="ctx"><span>Rodilla derecha</span><span>RPE 9 hoy</span><span>Sueño 5 h 20</span><span>Semana 3 de 4</span><span>Sin lesiones previas</span></div>
+            <div class="quote">«Bien en la sesión pero al bajar escaleras me molesta un poco»</div>
+            <div style="font-size:12px;color:var(--paperInk2)">La IA no respondió porque tu regla dice que dolor y lesión son siempre tuyos. A Laura le dijimos que le respondes personalmente.</div>
+            <div class="draft">
+              <div class="lab"><span>Sugerencia para empezar (no se envía sola)</span><span>Tu voz 96%</span></div>
+              Laura, gracias por contarme. Mañana cambiamos pierna por superior y movilidad de cadera. Cuéntame: ¿te duele por delante de la rodilla o por los lados? Si mañana sigue igual, hacemos una llamada de 10 minutos.
+            </div>
+            <div class="acts"><span class="p">Enviar como Andrés</span><span>Editar</span><span>Agendar llamada</span><span>Ajustar plan</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <div class="deskCap"><b>Bandeja</b><span>Tres estados claros por conversación: respondido en tu voz, borrador listo y para ti. El coach ve el contexto completo del cliente al lado de cada mensaje, y cada envío automático queda en un registro que puede revisar.</span></div>
+
+  <div class="scroller"><div class="desk"><div class="dscreen">
+    <div class="dtop"><i></i><i></i><i></i><span>coach.ironbear.app/metodo</span></div>
+    <div class="dapp">
+      <div class="side">
+        <div class="b"><div class="mark">I</div>IronBear Coach</div>
+        <a>Hoy</a><a>Bandeja <em>7</em></a><a>Clientes</a><a>Planes</a><a class="on">Mi método</a><a>Mi voz</a><a>Equipo</a>
+      </div>
+      <div class="main">
+        <div class="dh"><div><h4>Mi método</h4><p>Versión 3 en uso por 148 clientes. Propuesta 4 lista para revisar.</p></div><div class="chips"><span class="chip on">Fuerza</span><span class="chip">Running</span><span class="chip">Alimentación</span><span class="chip">Seguridad</span></div></div>
+        <div class="two">
+          <div class="box">
+            <h5>Lo que escribiste</h5>
+            <div style="font-size:12.5px;color:var(--paperInk2)">Escríbelo como se lo explicarías a un coach nuevo de tu equipo. También puedes subir tus documentos.</div>
+            <div style="margin-top:10px;font-size:12.5px;line-height:1.6;background:var(--paper2);border-radius:10px;padding:12px">Si alguien durmió mal no le quito el entreno, le quito volumen. Una serie menos por ejercicio y nada al fallo. Si viene de dos noches malas, ese día es técnica y movilidad.<br><br>Progreso con doble progresión: primero repeticiones dentro del rango, y cuando completa el tope en todas las series con buena técnica, sube el menor peso posible.</div>
+          </div>
+          <div class="box">
+            <h5>Cómo lo va a aplicar IronBear</h5>
+            <div class="rule"><div class="row"><b>Después de dormir mal</b><span class="ok">Aprobada</span></div><small>Menos 1 serie por ejercicio, mínimo 1. Sin fallo.</small><div class="quote" style="margin-bottom:0">«le quito volumen. Una serie menos por ejercicio»</div></div>
+            <div class="rule"><div class="row"><b>Dos noches malas seguidas</b><span class="pend">Revisar</span></div><small>La sesión pasa a técnica y movilidad.</small><div class="quote" style="margin-bottom:0">«ese día es técnica y movilidad»</div></div>
+            <div class="rule" style="margin:0"><div class="row"><b>Progresión</b><span class="ok">Aprobada</span></div><small>Doble progresión: repeticiones primero, luego el menor incremento de carga.</small></div>
+            <div class="acts"><span class="p">Aprobar versión 4</span><span>Probar con un cliente</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <div class="deskCap"><b>Mi método</b><span>El coach escribe como habla. IronBear lo traduce a reglas cerradas, cada una con la cita que la justifica. Nada se aplica hasta que el coach aprueba la versión, y siempre puede ver qué versión decidió cada sesión.</span></div>
+</div></section>
+
+<!-- VOZ -->
+<section id="voz"><div class="wrap">
+  <div class="eyebrow">La apuesta: voz del coach</div>
+  <h2>Una IA que escribe exactamente como el coach.</h2>
+  <p class="lead">Esta es la razón por la que un coach nos compraría. El coach sube sus chats exportados de WhatsApp, IronBear aprende su tono, sus muletillas y cómo maneja cada situación, y el coach lo pone a prueba antes de dejarlo hablar.</p>
+
+  <div class="scroller"><div class="desk"><div class="dscreen">
+    <div class="dtop"><i></i><i></i><i></i><span>coach.ironbear.app/voz</span></div>
+    <div class="dapp">
+      <div class="side">
+        <div class="b"><div class="mark">I</div>IronBear Coach</div>
+        <a>Hoy</a><a>Bandeja <em>7</em></a><a>Clientes</a><a>Planes</a><a>Mi método</a><a class="on">Mi voz</a><a>Equipo</a>
+      </div>
+      <div class="main">
+        <div class="dh"><div><h4>Mi voz</h4><p>Aprendida de 12.480 mensajes con 63 clientes. Tu voz es tuya: no entrena la de ningún otro coach.</p></div><div class="chips"><span class="chip">Subir más chats</span></div></div>
+        <div class="two">
+          <div class="box">
+            <h5>Prueba a ciegas</h5>
+            <div style="font-size:12px;color:var(--paperInk2);margin-bottom:10px">¿Cuál de estas dos respuestas escribiste tú?</div>
+            <div class="quote" style="background:#fff;border-color:var(--paperLine)"><b>A.</b> Jaja así es como tiene que ser 💪 mañana movilidad y el sábado volvemos con todo.</div>
+            <div class="quote" style="background:#fff;border-color:var(--paperLine)"><b>B.</b> Jaja eso es buena señal 💪 mañana suave y el sábado le damos con toda.</div>
+            <div style="margin-top:12px;font-size:12.5px"><b>Resultado:</b> en 50 pruebas acertaste 27. Un 54% es casi azar: ya no distingues tu voz de la IA.</div>
+            <div class="bar" style="height:9px"><i style="width:54%;background:var(--green)"></i></div>
+          </div>
+          <div class="box">
+            <h5>Qué puede responder sola</h5>
+            <table class="mx">
+              <tr><th>Tema</th><th>Nivel</th></tr>
+              <tr><td>Horarios, mover sesiones, logística</td><td><span class="lv a">Sola</span></td></tr>
+              <tr><td>Celebrar, motivar, seguimiento</td><td><span class="lv a">Sola</span></td></tr>
+              <tr><td>Dudas de ejercicios y técnica</td><td><span class="lv a">Sola</span></td></tr>
+              <tr><td>Ajustes al plan, viajes</td><td><span class="lv d">Borrador</span></td></tr>
+              <tr><td>Alimentación</td><td><span class="lv d">Borrador</span></td></tr>
+              <tr><td>Dolor, lesión, síntomas</td><td><span class="lv h">Siempre tú</span></td></tr>
+              <tr><td>Emociones difíciles</td><td><span class="lv h">Siempre tú</span></td></tr>
+              <tr><td>Pagos y precios</td><td><span class="lv h">Siempre tú</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <div class="deskCap"><b>Mi voz</b><span>El coach no activa nada hasta que la prueba a ciegas le diga que la IA suena como él. Después decide tema por tema qué sale solo, qué sale como borrador y qué es siempre suyo. Empieza todo en borrador y se abre a medida que confía.</span></div>
+
+  <div style="margin-top:110px">
+    <div class="eyebrow">La pregunta que tenemos que decidir</div>
+    <h2>¿El cliente debe saber que hay una IA?</h2>
+    <p class="lead">La idea original es que el cliente no se dé cuenta. Proponemos algo un poco distinto que conserva casi todo el valor y elimina el riesgo que puede matar la marca del coach.</p>
+    <div class="grid g2" style="margin-top:44px">
+      <div class="opt">
+        <span class="tag" style="background:rgba(224,101,79,.15);color:#F08A76">Opción A</span>
+        <h3>Invisible</h3>
+        <p class="muted">Todo sale como si lo escribiera el coach y nunca se menciona la IA.</p>
+        <ul>
+          <li><b>A favor:</b> máxima sensación de atención personal.</li>
+          <li><b>En contra:</b> si un cliente lo descubre (un error, una captura, un ex asistente), el coach pierde la confianza de toda su base. Su marca es el activo que vende.</li>
+          <li><b>Riesgo legal:</b> la Ley de IA de la Unión Europea exige avisar cuando alguien habla con una IA desde agosto de 2026, y California tiene una ley similar para bots comerciales. Es un tema que hay que revisar con un abogado en cada mercado.</li>
+          <li><b>Riesgo de plataforma:</b> Apple, Meta (WhatsApp) y OpenAI revisan este tipo de usos.</li>
+        </ul>
+      </div>
+      <div class="opt rec">
+        <span class="tag">Recomendada: opción B</span>
+        <h3>El coach y su asistente</h3>
+        <p class="muted">Suena exactamente como el coach. Nunca dice ser humano. El cliente lo aceptó al entrar.</p>
+        <ul>
+          <li><b>Cómo se ve:</b> la conversación es con «Andrés y su asistente». El tono, el humor y los emojis son de Andrés.</li>
+          <li><b>La regla:</b> si un cliente pregunta «¿eres una IA?», responde con la verdad y ofrece al coach.</li>
+          <li><b>Por qué funciona:</b> el cliente valora la rapidez y que todo suene a su coach. Lo que rompe la confianza es sentirse engañado, no la ayuda.</li>
+          <li><b>Para el coach:</b> puede cobrar como servicio premium del coach principal, porque su método y su voz están en cada mensaje.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="levels">
+      <div><span class="tag">Nivel 1</span><h4>Borrador</h4><p>Todo se redacta en la voz del coach y él lo aprueba con un toque. Así arranca cada coach.</p></div>
+      <div><span class="tag">Nivel 2</span><h4>Piloto por temas</h4><p>Logística, motivación y técnica salen solas. El coach revisa un resumen diario de lo enviado.</p></div>
+      <div><span class="tag">Siempre</span><h4>Siempre el coach</h4><p>Dolor, síntomas, emociones difíciles y dinero. La IA no responde: avisa al cliente y le pasa la conversación al coach.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PRINCIPIOS -->
+<section id="principios"><div class="wrap">
+  <div class="eyebrow">Qué significa premium</div>
+  <h2>Ocho reglas que no negociamos.</h2>
+  <div class="principles">
+    <div><h3>El código decide, la IA redacta</h3><p>Umbrales, recortes y puntajes son funciones que se pueden probar. La IA explica decisiones que ya se tomaron.</p></div>
+    <div><h3>Un dato que falta no vale cero</h3><p>Un día sin registro es «sin dato», no un incumplimiento. Genera una pregunta, no un castigo.</p></div>
+    <div><h3>Cada ajuste se explica con su dato</h3><p>«Dormiste 5 h 20: hoy quitamos una serie de pierna.» Una línea, una razón.</p></div>
+    <div><h3>Gana la regla más conservadora</h3><p>Si una regla pide bajar la carga y otra subirla, se baja.</p></div>
+    <div><h3>La seguridad llega a un humano</h3><p>Una señal clínica siempre escala al coach o a un profesional de salud. El motor nunca la resuelve solo.</p></div>
+    <div><h3>El método y la voz son del coach</h3><p>Se pueden exportar, nunca entrenan a otro coach y cada versión queda registrada.</p></div>
+    <div><h3>Los datos se respetan por origen</h3><p>Algunas marcas de relojes no permiten que sus datos pasen por una IA. Para esas, las reglas funcionan igual y el texto sale de plantillas.</p></div>
+    <div><h3>Funciona con cualquier reloj</h3><p>Lo que un reloj no calcula, IronBear lo deriva del pulso o lo completa con lo que reporta la persona.</p></div>
+  </div>
+</div></section>
+
+<!-- PRECIO -->
+<section id="precio"><div class="wrap">
+  <div class="eyebrow">Modelo de negocio. Hipótesis a validar</div>
+  <h2>Lo paga el coach. Le cuesta menos que un asistente.</h2>
+  <p class="lead">El cliente final no paga a IronBear. El coach sube su precio porque ahora atiende en persona a todos sus clientes, con su método y su voz.</p>
+  <div class="grid g3" style="margin-top:56px">
+    <div class="price">
+      <div class="tag" style="align-self:flex-start">Coach</div>
+      <div class="amt">US$ 49<small> al mes</small></div>
+      <div class="muted">Para empezar a ordenar el negocio</div>
+      <ul><li>Hasta 30 clientes</li><li>Planes y publicación en minutos</li><li>Motor de adaptación con su método</li><li>Conexión con ChatGPT y Claude</li></ul>
+    </div>
+    <div class="price hl">
+      <div class="tag" style="align-self:flex-start">Coach Pro con Voz</div>
+      <div class="amt">US$ 249<small> al mes</small></div>
+      <div class="muted">El producto que vendemos</div>
+      <ul><li>Hasta 150 clientes</li><li>Voz del coach y prueba a ciegas</li><li>Bandeja con borradores y piloto por temas</li><li>Resumen diario de lo enviado</li></ul>
+    </div>
+    <div class="price">
+      <div class="tag" style="align-self:flex-start">Studio</div>
+      <div class="amt">US$ 790<small> al mes, desde</small></div>
+      <div class="muted">Marcas de coaching con equipo</div>
+      <ul><li>Varios coaches con un método común</li><li>Voz del coach principal para todo el equipo</li><li>Revisor médico y exámenes</li><li>Marca propia</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- RUTA -->
+<section id="ruta"><div class="wrap">
+  <div class="eyebrow">Ruta</div>
+  <h2>De un coach socio a la categoría.</h2>
+  <p class="lead">Construimos primero con un coach que ya opera con datos y un método escrito. Cada fase termina con una métrica que decide si seguimos.</p>
+  <div class="road">
+    <div class="ph now"><div class="when">Dic 2026 a ene 2027</div><h3>Motor de adaptación</h3>
+      <ul><li>Banco de casos antes que reglas</li><li>Tabla de disparadores como configuración</li><li>Puerta única de licencias por marca</li><li>Pantalla Hoy con el ajuste explicado</li></ul>
+      <div class="m"><span>Se cumple si</span>El coach socio está de acuerdo con 9 de cada 10 ajustes.</div></div>
+    <div class="ph"><div class="when">Feb a mar 2027</div><h3>Voz en borrador</h3>
+      <ul><li>Importar chats de WhatsApp</li><li>Prueba a ciegas</li><li>Bandeja con aprobar y enviar</li><li>Método escrito a reglas aprobadas</li></ul>
+      <div class="m"><span>Se cumple si</span>El 70% de los borradores sale sin edición.</div></div>
+    <div class="ph"><div class="when">Abr a jun 2027</div><h3>Piloto por temas</h3>
+      <ul><li>Autonomía por tema</li><li>Escalamiento al coach</li><li>Un mensaje diario por WhatsApp</li><li>Pilares y Rumbo</li></ul>
+      <div class="m"><span>Se cumple si</span>Un coach pasa de 50 a 120 clientes sin perder retención.</div></div>
+    <div class="ph"><div class="when">Segundo semestre 2027</div><h3>Equipos y salud</h3>
+      <ul><li>Studio para marcas con equipo</li><li>Exámenes con revisor humano</li><li>Marca propia</li><li>Lanzamiento con coaches referentes</li></ul>
+      <div class="m"><span>Se cumple si</span>20 coaches pagan Pro con Voz.</div></div>
+  </div>
+</div></section>
+
+<!-- DECISIONES -->
+<section id="decisiones"><div class="wrap">
+  <div class="eyebrow">Guía para la próxima reunión</div>
+  <h2>Seis decisiones que tenemos que tomar juntos.</h2>
+  <div style="margin-top:44px">
+    <div class="q"><div class="n">1</div><div><h3>¿Voz invisible o «el coach y su asistente»?</h3><p>Define el producto, el riesgo legal y la relación con las tiendas de apps. Todo lo demás de la voz depende de esto.</p><div class="rec"><b>Propuesta:</b> opción B. Suena igual al coach, nunca miente si le preguntan, y lo delicado siempre llega al coach.</div></div></div>
+    <div class="q"><div class="n">2</div><div><h3>¿Dónde vive la conversación: app o WhatsApp?</h3><p>WhatsApp es donde ya están los clientes, pero la API de empresa cobra por conversación, limita los mensajes que inicia la marca y revisa los usos con IA.</p><div class="rec"><b>Propuesta:</b> la conversación vive en la app. WhatsApp lleva un mensaje diario con enlace a la app.</div></div></div>
+    <div class="q"><div class="n">3</div><div><h3>¿Cómo tratamos los datos de Garmin, Oura, WHOOP y Strava?</h3><p>Sus términos prohíben pasar sus datos por una IA externa. No está claro si un dato de Garmin que llega por Apple Health deja de ser de Garmin.</p><div class="rec"><b>Propuesta:</b> clasificar por la marca de origen del dato, no por el canal. Las reglas deciden igual y el texto sale de plantillas. Confirmarlo con un abogado antes de escalar.</div></div></div>
+    <div class="q"><div class="n">4</div><div><h3>¿Quién responde por los datos de salud?</h3><p>En Colombia los datos de salud son sensibles (Ley 1581 de 2012). También define qué podemos publicar en tiendas como la de ChatGPT.</p><div class="rec"><b>Propuesta:</b> el coach es el responsable y IronBear el encargado. Consentimiento separado para salud, para IA y para cada fuente.</div></div></div>
+    <div class="q"><div class="n">5</div><div><h3>¿Cómo se reparte el método del coach socio?</h3><p>El primer motor nace de la metodología de un coach. Hay que acordar qué es suyo, qué es de IronBear y qué reciben otros coaches.</p><div class="rec"><b>Propuesta:</b> los motores genéricos son de IronBear. El método específico del coach es suyo y se ofrece a otros solo con su acuerdo y una participación.</div></div></div>
+    <div class="q"><div class="n">6</div><div><h3>¿Con quién validamos el precio?</h3><p>El ancla es lo que hoy paga un coach por cada asistente. Falta confirmar cuánto pagaría por Voz.</p><div class="rec"><b>Propuesta:</b> tres coaches piloto en enero, gratis por 60 días a cambio de sus chats exportados y una entrevista semanal. Precio real desde el día 61.</div></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Tu método.<br>Tu voz.<br><em>A escala.</em></div>
+  <div>IronBear. Borrador de visión del 11 de diciembre de 2026. Los nombres de clientes y coaches son ficticios. Los precios son hipótesis.</div>
+</div></footer>
+
+</body>
+</html>
