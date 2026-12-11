@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>IronBear Visión</title>
 <meta name="description" content="Hacia dónde va IronBear: el método y la voz del coach, a escala.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23E47A12%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22%2317120C%22%3EI%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="IronBear Visión">
+<meta property="og:description" content="Tu método. Tu voz. A escala.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -230,6 +233,25 @@ nav.top ul a{text-decoration:none} nav.top ul a:hover{color:var(--ink)}
 footer{padding:80px 0;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
 .big{font-family:Outfit;font-size:clamp(36px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--ink);margin-bottom:28px}
 .big em{font-style:normal;color:var(--orange)}
+
+/* day */
+.day{margin-top:56px;display:grid;grid-template-columns:110px 1fr;gap:0}
+.day .t{font-family:Outfit;font-weight:700;font-size:20px;color:var(--orange2);padding:20px 0;border-top:1px solid var(--line)}
+.day .d{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 160px;gap:20px;align-items:baseline}
+.day .d b{display:block;font-family:Outfit;font-size:19px;margin-bottom:4px}
+.day .d p{color:var(--ink2);font-size:15.5px}
+.day .d span{font-size:13px;color:var(--ink3);text-align:right}
+@media(max-width:640px){.day{grid-template-columns:64px 1fr}.day .t{font-size:16px}.day .d{grid-template-columns:1fr}.day .d span{text-align:left}}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;margin-top:48px;font-size:15px}
+.cmp th,.cmp td{padding:16px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.cmp td{color:var(--ink2)}
+.cmp td:first-child{color:var(--ink);font-weight:600}
+.cmp .us{background:rgba(228,122,18,.08);color:var(--ink)}
+.cmp th.us{color:var(--orange2)}
+.cmpWrap{overflow-x:auto}
+.cmpWrap table{min-width:720px}
 </style>
 </head>
 <body>
@@ -238,6 +260,7 @@ footer{padding:80px 0;border-top:1px solid var(--line);color:var(--ink3);font-si
   <div class="brand"><div class="mark">I</div>IronBear</div>
   <ul>
     <li><a href="#tesis">Tesis</a></li>
+    <li><a href="#dia">Un día</a></li>
     <li><a href="#cliente">Cliente</a></li>
     <li><a href="#coach">Coach</a></li>
     <li><a href="#voz">La voz</a></li>
@@ -281,6 +304,22 @@ footer{padding:80px 0;border-top:1px solid var(--line);color:var(--ink3);font-si
     <div class="step"><div class="k">2 Motor</div><h3>El método del coach</h3><p>Reglas deterministas que se pueden probar: recuperación, carga, adherencia y seguridad. Si dos reglas chocan, gana la más conservadora.</p><div class="who muted">Código, versionado</div></div>
     <div class="step hl"><div class="k">3 Voz</div><h3>Como el coach</h3><p>Una IA entrenada con las conversaciones reales del coach redacta cada mensaje. Pasa por un validador; si falla, sale una plantilla segura.</p><div class="who" style="color:var(--orange2)">Lo nuevo de IronBear</div></div>
     <div class="step"><div class="k">4 Coach</div><h3>Criterio humano</h3><p>Aprueba el método, revisa lo que el sistema le escala y hace las sesiones 1 a 1. Dolor, lesión, emociones y precios siempre llegan a él.</p><div class="who muted">Coach</div></div>
+  </div>
+</div></section>
+
+
+<!-- DIA -->
+<section id="dia"><div class="wrap">
+  <div class="eyebrow">Un día con IronBear</div>
+  <h2>Laura entrena con Andrés. Andrés le dedica su criterio, no su tiempo.</h2>
+  <p class="lead">Así se ve el lazo en un día normal. Casi todo pasa sin que Andrés toque nada, y lo que sí le llega, le llega con contexto.</p>
+  <div class="day">
+    <div class="t">5:58</div><div class="d"><div><b>Llega la noche del reloj</b><p>5 h 20 de sueño, 1 h 40 por debajo de su media. HRV y pulso en reposo dentro de su rango.</p></div><span>Datos</span></div>
+    <div class="t">6:00</div><div class="d"><div><b>El motor aplica el método de Andrés</b><p>Su regla para sueño corto: una serie menos en pierna, sin fallo, sin técnica nueva. Queda guardado qué regla decidió y con qué versión del método.</p></div><span>Motor</span></div>
+    <div class="t">6:42</div><div class="d"><div><b>Laura recibe su mensaje de la mañana</b><p>En el tono de Andrés, con la sesión ya ajustada y la razón en una línea.</p></div><span>Voz, enviado solo</span></div>
+    <div class="t">18:43</div><div class="d"><div><b>Termina la sesión y escribe</b><p>La respuesta sale en dos minutos: celebra, conecta el RPE alto con la mala noche y adelanta el plan de mañana.</p></div><span>Voz, enviado solo</span></div>
+    <div class="t">19:05</div><div class="d"><div><b>Menciona una molestia en la rodilla</b><p>La IA no responde. Le avisa a Laura que Andrés le contesta personalmente y pone la conversación arriba en la bandeja de Andrés.</p></div><span>Escalado al coach</span></div>
+    <div class="t">20:30</div><div class="d"><div><b>Andrés revisa su bandeja</b><p>Tres conversaciones para él y cuatro borradores. Responde a Laura con un toque sobre la sugerencia, la edita un poco y ajusta el plan de mañana.</p></div><span>Coach</span></div>
   </div>
 </div></section>
 
@@ -548,6 +587,22 @@ footer{padding:80px 0;border-top:1px solid var(--line);color:var(--ink3);font-si
   </div>
 </div></section>
 
+
+<!-- COMPETENCIA -->
+<section id="por-que"><div class="wrap">
+  <div class="eyebrow">Por qué ganamos</div>
+  <h2>Otros venden software al coach. Nosotros le devolvemos su tiempo sin quitarle su marca.</h2>
+  <div class="cmpWrap"><table class="cmp">
+    <tr><th></th><th>Plataformas de coaching</th><th>Apps de IA para el consumidor</th><th class="us">IronBear</th></tr>
+    <tr><td>Quién decide el plan</td><td>El coach, a mano</td><td>Un modelo genérico</td><td class="us">El método del coach, aplicado cada día por reglas que él aprobó</td></tr>
+    <tr><td>Cómo suena</td><td>Mensajes del coach o de su asistente</td><td>Como la marca de la app</td><td class="us">Como el coach, probado a ciegas</td></tr>
+    <tr><td>Datos de salud</td><td>Un reloj o dos, sin decisiones</td><td>Su propio dispositivo</td><td class="us">Cualquier reloj y exámenes, con licencias y consentimiento por fuente</td></tr>
+    <tr><td>Cuando algo es delicado</td><td>Depende de que el coach lea a tiempo</td><td>Responde igual</td><td class="us">Se detiene y escala al coach</td></tr>
+    <tr><td>Trabajo del coach</td><td>Armar planes y contestar chats</td><td>No hay coach</td><td class="us">Aprobar el método, revisar la bandeja y las sesiones 1 a 1</td></tr>
+    <tr><td>Desde dónde se trabaja</td><td>Su app</td><td>Su app</td><td class="us">La app, ChatGPT o Claude: el coach publica un mes de plan con un mensaje</td></tr>
+  </table></div>
+</div></section>
+
 <!-- PRECIO -->
 <section id="precio"><div class="wrap">
   <div class="eyebrow">Modelo de negocio. Hipótesis a validar</div>
@@ -564,7 +619,7 @@ footer{padding:80px 0;border-top:1px solid var(--line);color:var(--ink3);font-si
       <div class="tag" style="align-self:flex-start">Coach Pro con Voz</div>
       <div class="amt">US$ 249<small> al mes</small></div>
       <div class="muted">El producto que vendemos</div>
-      <ul><li>Hasta 150 clientes</li><li>Voz del coach y prueba a ciegas</li><li>Bandeja con borradores y piloto por temas</li><li>Resumen diario de lo enviado</li></ul>
+      <ul><li>Hasta 200 clientes</li><li>Voz del coach y prueba a ciegas</li><li>Bandeja con borradores y piloto por temas</li><li>Resumen diario de lo enviado</li></ul>
     </div>
     <div class="price">
       <div class="tag" style="align-self:flex-start">Studio</div>
